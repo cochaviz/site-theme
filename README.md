@@ -18,6 +18,8 @@ submodule at `./theme`.
   - `ThemeProvider` (next-themes, with the shared settings) and `ThemeToggle`, which needs it
   - `NavLink`
 - `lib/utils.ts` – `cn()`
+- `lib/no-loader-data.ts` – import first in `main.tsx` (for sites without route loaders): stops
+  clicks failing in tabs opened before a deploy
 
 No `package.json`: imports (`react`, `next-themes`, `clsx`, `tailwind-merge`,
 `tailwindcss-animate`, `vite-react-ssg`, …) resolve from the consuming site's `node_modules`.
