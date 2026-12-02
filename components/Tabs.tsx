@@ -33,8 +33,8 @@ export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChang
 /**
  * Views of one thing, one at a time: `TabsList` with a `TabsTrigger` per view, and a
  * `TabsContent` for each (or none, when the tabs only filter something else). Arrow keys
- * move between the tabs. Uppercase mono labels (`.nav-link`), the selected one underlined
- * in primary.
+ * move between the tabs. Mono labels in sentence case, the selected one underlined in
+ * primary.
  */
 export function Tabs({ value: valueProp, onValueChange, defaultValue = "", className, ...props }: TabsProps) {
   const [inner, setInner] = useState(defaultValue);
@@ -96,8 +96,8 @@ export function TabsTrigger({ value, className, onClick, ...props }: TabsTrigger
         if (!e.defaultPrevented) tabs.setValue(value);
       }}
       className={cn(
-        // The sites' `.nav-link`, underlined in primary while selected (as security-conferences' LIST / CALENDAR).
-        "nav-link inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-3.5 [&_svg]:w-3.5",
+        // Mono in sentence case (no caps, like the headings), underlined in primary while selected.
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:h-3.5 [&_svg]:w-3.5",
         selected && "text-foreground underline decoration-primary decoration-2 underline-offset-[6px]",
         focusRing,
         className,

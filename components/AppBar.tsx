@@ -16,7 +16,7 @@ export interface AppBarProps {
 
 /**
  * The top bar of an app (where a content site has the `TopBar`): the name on the left, the
- * main navigation next to it (uppercase `.nav-link`s), and bar buttons on the right. Sticky,
+ * main navigation next to it (mono links, sentence case), and bar buttons on the right. Sticky,
  * on the page's own ground with no rule, like baplparse's header. On phones the navigation
  * moves to a second row that scrolls sideways.
  */
@@ -55,8 +55,8 @@ AppBarBrand.displayName = "AppBarBrand";
 /** The classes of an `AppBarLink`, for an element that can't be one (a menu trigger). */
 export function appBarLinkClassName(active = false) {
   return cn(
-    // The sites' `.nav-link`, underlined in primary when active (as on security-conferences).
-    "nav-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono [&_svg]:h-3.5 [&_svg]:w-3.5",
+    // Mono in sentence case (no caps, like the headings), underlined in primary when active.
+    "inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-sm text-muted-foreground transition-colors hover:text-foreground [&_svg]:h-3.5 [&_svg]:w-3.5",
     active && "text-foreground underline decoration-primary decoration-2 underline-offset-[6px]",
     focusRing,
   );

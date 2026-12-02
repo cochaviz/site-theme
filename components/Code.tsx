@@ -97,7 +97,7 @@ export function CodeBlock({ title, copy = false, className, frameClassName, chil
     <div className={cn("border border-[hsl(var(--code-border))] bg-[hsl(var(--code-bg))]", frameClassName)}>
       {title && (
         <div className="flex items-center justify-between gap-2 border-b border-[hsl(var(--code-border))] py-0.5 pl-4 pr-1">
-          <span className="truncate font-mono text-xs uppercase tracking-wide text-[hsl(var(--code-muted))]">{title}</span>
+          <span className="truncate font-mono text-xs text-[hsl(var(--code-muted))]">{title}</span>
           {copyButton}
         </div>
       )}

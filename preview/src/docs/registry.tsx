@@ -352,7 +352,7 @@ export const pages: PageDoc[] = [
       <>
         <p>
           What an app has where a content site has the <C>TopBar</C>: the name on the left (an{" "}
-          <C>AppBarBrand</C>, in mono), the navigation next to it as <C>.nav-link</C>s, and the{" "}
+          <C>AppBarBrand</C>, in mono), the navigation next to it as mono links in sentence case, and the{" "}
           <C>ThemeToggle</C> and a user menu (bar buttons) on the right. It sticks to the top on
           the page's own ground, without a rule, like baplparse's header; on phones the navigation
           moves to a second row that scrolls sideways.
@@ -596,8 +596,8 @@ export const pages: PageDoc[] = [
     details: (
       <p>
         Controlled (<C>value</C>, <C>onValueChange</C>, e.g. to keep the tab in the URL) or not
-        (<C>defaultValue</C>). The labels are <C>.nav-link</C>s (uppercase mono), the selected one
-        underlined in primary, like security-conferences' LIST / CALENDAR. Arrow keys, Home and
+        (<C>defaultValue</C>). The labels are mono in sentence case (no caps, like the headings),
+        the selected one underlined in primary. Arrow keys, Home and
         End move between the tabs. Tabs that only
         filter something else can leave out the <C>TabsContent</C>s. <C>keepMounted</C> keeps a
         hidden panel's state.
@@ -923,7 +923,7 @@ export const pages: PageDoc[] = [
     details: (
       <p>
         <C>Code</C> for inline literals (slightly rounded, as in the posts), <C>CodeBlock</C> for
-        blocks at 14px, with an uppercase mono caption and a copy button. <C>CopyButton</C> copies any value and shows a tick; <C>copyText(text)</C>{" "}
+        blocks at 14px, with a mono caption and a copy button. <C>CopyButton</C> copies any value and shows a tick; <C>copyText(text)</C>{" "}
         resolves false when the browser refused, and falls back to a hidden textarea where{" "}
         <C>navigator.clipboard</C> isn't available (plain HTTP).
       </p>
