@@ -1,0 +1,9 @@
+/* Keyframes the components use through arbitrary animate-[…] classes. */
+@keyframes theme-indeterminate {
+  from {
+    left: -33%;
+  }
+  to {
+    left: 100%;
+  }
+}

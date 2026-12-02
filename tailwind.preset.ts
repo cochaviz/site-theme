@@ -54,6 +54,17 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        chart: Object.fromEntries(
+          [1, 2, 3, 4, 5, 6, 7, 8].map((i) => [i, `hsl(var(--chart-${i}))`]),
+        ),
       },
       borderRadius: {
         lg: "var(--radius)",

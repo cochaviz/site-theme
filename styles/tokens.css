@@ -21,12 +21,30 @@
     --accent: 270 60% 50%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status tones for apps: alerts, tags, toasts. Text in these colours meets WCAG AA
+       (>= 4.5:1) on --background and --card. */
+    --warning: 35 92% 33%;
+    --warning-foreground: 0 0% 100%;
+    --success: 150 60% 30%;
+    --success-foreground: 0 0% 100%;
 
     --border: 260 10% 85%;
     --input: 260 10% 85%;
     --ring: 270 60% 50%;
+
+    /* Categorical chart colours (series, node kinds): no red or amber, so the status
+       tones keep their meaning. */
+    --chart-1: 270 60% 50%;
+    --chart-2: 200 70% 40%;
+    --chart-3: 170 55% 33%;
+    --chart-4: 320 55% 48%;
+    --chart-5: 230 55% 55%;
+    --chart-6: 95 40% 38%;
+    --chart-7: 290 35% 40%;
+    --chart-8: 190 25% 45%;
 
     --radius: 0px;
 
@@ -72,12 +90,26 @@
     --accent: 270 60% 63%;
     --accent-foreground: 260 20% 6%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 75% 64%;
+    --destructive-foreground: 260 20% 6%;
+
+    --warning: 38 85% 58%;
+    --warning-foreground: 260 20% 6%;
+    --success: 150 50% 52%;
+    --success-foreground: 260 20% 6%;
 
     --border: 260 20% 15%;
-    --input: 260 20% 15%;
+    --input: 260 20% 22%;
     --ring: 270 60% 63%;
+
+    --chart-1: 270 60% 66%;
+    --chart-2: 200 70% 60%;
+    --chart-3: 170 50% 52%;
+    --chart-4: 320 60% 68%;
+    --chart-5: 230 70% 72%;
+    --chart-6: 95 40% 56%;
+    --chart-7: 290 40% 62%;
+    --chart-8: 190 25% 62%;
 
     --text-dim: 260 10% 54%;
     --text-bright: 260 10% 85%;

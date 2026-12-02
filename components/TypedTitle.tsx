@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cn } from "../lib/utils";
 
 function useTypeTransition(
   a: string,
@@ -50,12 +51,26 @@ function useTypeTransition(
   return state;
 }
 
-interface TypedTitleProps {
+export interface TypedTitleProps {
+  /** Shown first, in mono: usually the site's handle. */
   from: string;
+  /** Typed in its place, in sans. */
   to: string;
+  /**
+   * `"compact"` sets it a size smaller on phones (below `sm`), for strings with long words
+   * that would overflow there. Default `"default"`.
+   */
+  size?: keyof typeof SIZES;
+  /** Extra classes for the `<h1>`. */
+  className?: string;
 }
 
 const MONO = "font-mono font-medium tracking-normal";
+
+const SIZES = {
+  default: "text-5xl md:text-7xl",
+  compact: "text-4xl sm:text-5xl md:text-7xl",
+} as const;
 
 /**
  * Out of the text flow, so it doesn't change the layout or allow a line break where it
@@ -76,13 +91,13 @@ const Cursor = () => (
  * cell, so the heading is always as tall as the taller one. A "\n" in either string is a
  * forced line break.
  */
-export function TypedTitle({ from, to }: TypedTitleProps) {
+export function TypedTitle({ from, to, size = "default", className }: TypedTitleProps) {
   const { text, showingA } = useTypeTransition(from, to);
   const full = showingA ? from : to;
   const cell = "col-start-1 row-start-1";
 
   return (
-    <h1 className="grid whitespace-pre-line text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-6">
+    <h1 className={cn("grid whitespace-pre-line font-bold tracking-tight text-foreground mb-6", SIZES[size], className)}>
       <span aria-hidden className={`${cell} invisible ${MONO}`}>
         {from}
       </span>

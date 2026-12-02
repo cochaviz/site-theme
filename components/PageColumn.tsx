@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
-/** Full-height page with a single centered content column. Change the column width here. */
+/**
+ * Full-height page with a single centred content column (`max-w-2xl`), padded on mobile
+ * and below a fixed `TopBar`. Change the column width here.
+ */
 export function PageColumn({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background flex">
