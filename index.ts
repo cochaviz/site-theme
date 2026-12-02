@@ -96,10 +96,21 @@ export {
   type DataTableValue,
 } from "./components/DataTable";
 export { RelativeTime, type RelativeTimeProps } from "./components/RelativeTime";
+export { Glyph, GLYPHS, type GlyphProps, type GlyphShape } from "./components/Glyph";
+export { Legend, LegendItem, type LegendItemProps } from "./components/Legend";
 
 // Hooks and utilities
 export { useHideOnScroll } from "./hooks/useHideOnScroll";
 export { useActiveHeading } from "./hooks/useActiveHeading";
 export { cn } from "./lib/utils";
 export { formatRelativeTime, formatDateTime, toMillis, type DateInput } from "./lib/time";
-export { themeColor, chartColor, CHART_COLOR_COUNT, useThemeChange } from "./lib/colors";
+export {
+  themeColor,
+  chartColor,
+  CHART_COLOR_COUNT,
+  useThemeChange,
+  withAlpha,
+  mixColors,
+  chartTheme,
+  useChartTheme,
+} from "./lib/colors";

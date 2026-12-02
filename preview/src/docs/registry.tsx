@@ -1109,6 +1109,80 @@ export const pages: PageDoc[] = [
     ],
   },
   {
+    slug: "glyph",
+    name: "Glyph",
+    group: "App",
+    summary: "The theme's angular marker shapes, for legends and canvas charts alike.",
+    imports: ["Glyph", "GLYPHS"],
+    details: (
+      <>
+        <p>
+          Square, hexagon, diamond and parallelogram: angular, like the theme's square corners
+          (malxiv's relation graph draws its indicator kinds with them). <C>Glyph</C> draws one as
+          a 12px SVG, filled, outlined or dashed.
+        </p>
+        <p>
+          <C>GLYPHS[shape].echarts</C> is the same outline as an ECharts symbol, so a chart and its
+          legend agree. Multiply the symbol's size by <C>GLYPHS[shape].scale</C> (the shapes cover
+          less of their box than a square) and set <C>symbolKeepAspect: true</C> for the path
+          symbols. Keep markers this small solid: dashes don't read below about 16px, except on a
+          legend swatch that stands for a dashed outline.
+        </p>
+      </>
+    ),
+    examples: [{ file: "GlyphShapes" }],
+    props: [
+      { name: "shape", type: '"square" | "hexagon" | "diamond" | "parallelogram"', description: "Which one." },
+      { name: "fill", type: "string", default: '"currentColor"', description: <><C>"none"</C> for an outline.</> },
+      { name: "stroke", type: "string", description: "Outline colour; none by default." },
+      { name: "dashed", type: "boolean", default: "false", description: "Dashed outline (with stroke)." },
+      { name: "className", type: "string", description: <>Size it with classes (<C>h-5 w-5</C>); 12px by default.</> },
+    ],
+  },
+  {
+    slug: "legend",
+    name: "Legend",
+    group: "App",
+    summary: "The key to a chart or graph; entries can hide and show what they stand for.",
+    imports: ["Legend", "LegendItem"],
+    details: (
+      <p>
+        A wrapping row of <C>LegendItem</C>s: a swatch (usually a <C>Glyph</C>), a label and a
+        count. With <C>onToggle</C> an entry is a toggle button (<C>aria-pressed</C>); a hidden one
+        is faded and struck through. Say on the <C>Legend</C> what clicking does, in its{" "}
+        <C>aria-label</C>.
+      </p>
+    ),
+    examples: [{ file: "LegendToggle" }],
+    props: [
+      { name: "swatch", type: "ReactNode", description: "The mark: a Glyph or any 12px swatch." },
+      { name: "label", type: "ReactNode", description: "What it stands for." },
+      { name: "count", type: "number", description: "How many, after the label." },
+      { name: "onToggle", type: "() => void", description: "Makes the entry a toggle." },
+      { name: "hidden", type: "boolean", default: "false", description: "Hidden now (with onToggle)." },
+      { name: "name", type: "string", description: "The label as text, for the toggle's title, when label isn't a string." },
+      className,
+    ],
+  },
+  {
+    slug: "chart-theme",
+    name: "chartTheme",
+    group: "Hooks & utilities",
+    summary: "An Apache ECharts theme from the tokens, and colours derived from them.",
+    imports: ["chartTheme", "useChartTheme", "withAlpha", "mixColors"],
+    details: (
+      <p>
+        <C>chartTheme()</C> is a plain object (the theme doesn't depend on echarts): the chart
+        colours, Lato in the foreground colour, square tooltips on the card ground.{" "}
+        <C>useChartTheme()</C> makes it again when the theme switches: use it as the effect
+        dependency that re-initialises the chart. <C>withAlpha(colour, a)</C> adds transparency to
+        a <C>themeColor</C>; <C>mixColors(colour, background, share)</C> blends to an opaque colour,
+        for a pale fill that lines behind it mustn't show through.
+      </p>
+    ),
+    examples: [{ file: "ChartThemeBasic" }],
+  },
+  {
     slug: "theme-colors",
     name: "themeColor",
     group: "Hooks & utilities",
@@ -1251,6 +1325,14 @@ export const exportPages = {
   chartColor: "theme-colors",
   CHART_COLOR_COUNT: "theme-colors",
   useThemeChange: "theme-colors",
+  withAlpha: "chart-theme",
+  mixColors: "chart-theme",
+  chartTheme: "chart-theme",
+  useChartTheme: "chart-theme",
+  Glyph: "glyph",
+  GLYPHS: "glyph",
+  Legend: "legend",
+  LegendItem: "legend",
 } satisfies Record<keyof typeof lib, string>;
 
 // …and every page it points to must exist (checked when the preview builds).

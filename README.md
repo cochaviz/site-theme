@@ -22,11 +22,13 @@ examples, props and setup), built from `preview/`.
     `DialogsProvider`/`useDialogs` (awaitable confirm and prompt), `Toaster`/`toast`, `Card`,
     `Tag`, `Alert`, `EmptyState`, `Spinner`, `Skeleton`, `Progress`, `Separator`,
     `Code`/`CodeBlock`/`CopyButton`, `DescriptionList`, `Table`, `DataTable`, `RelativeTime`,
+    `Glyph`/`GLYPHS` (angular marker shapes, also as ECharts symbols), `Legend`/`LegendItem`,
     `Slot` (for `asChild`). No dependencies beyond the peers: menus and tooltips use the
     browser's Popover API, dialogs the native `<dialog>`, and positions are set through
     `element.style`, so they work under a strict Content-Security-Policy.
   - Hooks and utilities: `useHideOnScroll`, `useActiveHeading`, `cn`, `formatRelativeTime`,
-    `formatDateTime`, `themeColor`/`chartColor`/`useThemeChange` (token colours for canvas charts)
+    `formatDateTime`, `themeColor`/`chartColor`/`useThemeChange` (token colours for canvas charts),
+    `chartTheme`/`useChartTheme` (an ECharts theme from the tokens), `withAlpha`, `mixColors`
 - `styles/index.css` – self-hosted fonts (`fonts.css`, files in `fonts/`) with metric-matched
   fallbacks (`fallback-fonts.css`), design tokens (`tokens.css`), base styles (`base.css`) and
   shared component classes (`components.css`, e.g. `.section-heading`, `.btn-outline-primary`)
