@@ -6,8 +6,8 @@ Component library and shared look-and-feel for
 [security-conferences](https://github.com/cochaviz/security-conferences), and the web
 interface of malxiv. Sites install it with npm, straight from this repo (see Consuming).
 
-**Preview and docs: <https://cochaviz.com/site-theme/>** (every component, with live
-examples, props and setup), built from `preview/`.
+**Preview and docs:** `npm run dev` (every component, with live examples, props and setup),
+built from `preview/`. Not published; it's for working on the theme.
 
 ## Contents
 
