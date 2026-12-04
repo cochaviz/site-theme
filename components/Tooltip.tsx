@@ -31,9 +31,18 @@ export interface TooltipProps {
   className?: string;
 }
 
+function focusVisible(el: HTMLElement) {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
+}
+
 /**
  * A short explanation that appears beside an element on hover or keyboard focus, and goes
- * on Escape. Supplementary only: it isn't reachable on touch screens, so don't hide
+ * on Escape or a click (and stays away when focus comes back to the element, e.g. from a
+ * dialog the click opened). Supplementary only: it isn't reachable on touch screens, so don't hide
  * anything essential in it. The trigger is described by it for screen readers.
  */
 export function Tooltip({ content, children, side = "top", align = "center", delay = 300, className }: TooltipProps) {
@@ -42,6 +51,9 @@ export function Tooltip({ content, children, side = "top", align = "center", del
   const tip = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [open, setOpen] = useState(false);
+  // Set by a click on the trigger: the focus it gets back afterwards (when the dialog it opened
+  // closes) shouldn't reopen the tooltip.
+  const clicked = useRef(false);
 
   const show = useCallback(
     (now = false) => {
@@ -92,11 +104,25 @@ export function Tooltip({ content, children, side = "top", align = "center", del
       {cloneElement(child as ReactElement<Record<string, unknown>>, {
         ref: mergeRefs(trigger, childRef),
         "aria-describedby": [own["aria-describedby"], open ? id : undefined].filter(Boolean).join(" ") || undefined,
-        onMouseEnter: (e: unknown) => (call("onMouseEnter", e), show()),
+        onMouseEnter: (e: unknown) => {
+          call("onMouseEnter", e);
+          clicked.current = false;
+          show();
+        },
         onMouseLeave: (e: unknown) => (call("onMouseLeave", e), hide()),
-        onFocus: (e: unknown) => (call("onFocus", e), show(true)),
+        onFocus: (e: { currentTarget: HTMLElement }) => {
+          call("onFocus", e);
+          const returning = clicked.current;
+          clicked.current = false;
+          // keyboard focus only: a mouse already shows it on hover
+          if (!returning && focusVisible(e.currentTarget)) show(true);
+        },
         onBlur: (e: unknown) => (call("onBlur", e), hide()),
-        onClick: (e: unknown) => (call("onClick", e), hide()),
+        onClick: (e: unknown) => {
+          call("onClick", e);
+          clicked.current = true;
+          hide();
+        },
       })}
       <div
         ref={tip}
