@@ -13,9 +13,20 @@ const TONES = {
 
 export type StatTone = keyof typeof TONES;
 
-/** A row of `Stat`s: a description list that wraps. Set the columns with classes. */
+/**
+ * A row of `Stat`s: a description list that wraps. Set the columns with classes. The hairlines
+ * go between stats only: the list is shifted left by a hairline and its padding, and clipped,
+ * so the stat that starts each row has none.
+ */
 export function StatGroup({ className, ...props }: HTMLAttributes<HTMLDListElement>) {
-  return <dl className={cn("grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-y-3", className)} {...props} />;
+  return (
+    <div className="overflow-hidden">
+      <dl
+        className={cn("-ml-[calc(0.75rem+1px)] grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-y-3", className)}
+        {...props}
+      />
+    </div>
+  );
 }
 
 export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
@@ -31,7 +42,7 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, "title">
 
 /**
  * One labelled figure in a `StatGroup`: a small label over a mono number, with a hairline
- * on its left, like `AccentBlock`. For the counts at the top of a dashboard or a file.
+ * between it and the one before, like `AccentBlock`. For the counts at the top of a dashboard or a file.
  */
 export function Stat({ label, value, title, tone = "default", className, ...props }: StatProps) {
   return (

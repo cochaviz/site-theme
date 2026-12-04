@@ -997,7 +997,7 @@ export const pages: PageDoc[] = [
     group: "App",
     summary: "Labelled figures in a row: the counts at the top of a dashboard.",
     imports: ["Stat", "StatGroup"],
-    details: <p>A <C>StatGroup</C> (a <C>dl</C> that wraps; set its columns with classes) of <C>Stat</C>s: a small label over a mono figure, with a hairline on the left. Numbers get thousands separators. Give abbreviations a <C>title</C>; colour a figure with <C>tone</C> only when the colour means something.</p>,
+    details: <p>A <C>StatGroup</C> (a <C>dl</C> that wraps; set its columns with classes) of <C>Stat</C>s: a small label over a mono figure, with a hairline between them (none before the first in a row). Numbers get thousands separators. Give abbreviations a <C>title</C>; colour a figure with <C>tone</C> only when the colour means something.</p>,
     examples: [{ file: "StatBasic" }],
     props: [
       { name: "label", type: "ReactNode", description: "What is counted." },
