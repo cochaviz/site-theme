@@ -92,7 +92,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           target={target}
           rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
           className={classes}
-          {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+          // Via unknown: sites compile with strict off, where the direct cast is rejected.
+          {...(props as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {content}
         </a>
