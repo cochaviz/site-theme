@@ -1,4 +1,4 @@
-import { AccentBlock } from "@theme";
+import { AccentBlock } from "@cochaviz/site-theme";
 
 // subtle: a fainter rule, for a long list
 export default function Example() {

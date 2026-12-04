@@ -1,4 +1,4 @@
-import { Button, toast, Toaster } from "@theme";
+import { Button, toast, Toaster } from "@cochaviz/site-theme";
 
 // Render <Toaster /> once near the root; then call toast() from anywhere
 export default function Example() {

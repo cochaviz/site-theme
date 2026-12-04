@@ -1,4 +1,4 @@
-import { Button, EmptyState } from "@theme";
+import { Button, EmptyState } from "@cochaviz/site-theme";
 import { SearchX } from "lucide-react";
 
 export default function Example() {

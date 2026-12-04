@@ -5,7 +5,7 @@ import type { PageDoc } from "@preview/docs/types";
 import { CodeBlock } from "@preview/components/CodeBlock";
 import { Demo } from "@preview/components/Demo";
 import { PropsTable } from "@preview/components/PropsTable";
-import { SectionHeading } from "@theme";
+import { SectionHeading } from "@cochaviz/site-theme";
 
 export function ComponentPage({ page }: { page: PageDoc }) {
   const i = pages.indexOf(page);
@@ -21,7 +21,7 @@ export function ComponentPage({ page }: { page: PageDoc }) {
 
       <h1 className="font-mono text-3xl md:text-4xl font-medium text-foreground mb-4">{page.name}</h1>
       <p className="text-lg text-foreground mb-6">{page.summary}</p>
-      <CodeBlock code={`import { ${page.imports.join(", ")} } from "@theme";`} className="mb-8" />
+      <CodeBlock code={`import { ${page.imports.join(", ")} } from "@cochaviz/site-theme";`} className="mb-8" />
       {page.details && (
         <div className="text-muted-foreground leading-relaxed space-y-4 mb-12">{page.details}</div>
       )}

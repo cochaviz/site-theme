@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox, CheckboxField, Label } from "@theme";
+import { Checkbox, CheckboxField, Label } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [scan, setScan] = useState(true);

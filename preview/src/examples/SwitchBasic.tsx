@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Label, Switch } from "@theme";
+import { Label, Switch } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [enabled, setEnabled] = useState(true);

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type * as lib from "@theme";
+import type * as lib from "@cochaviz/site-theme";
 import type { PageDoc } from "./types";
 
 const C = ({ children }: { children: string }) => <code className="font-mono text-[0.9em] text-foreground">{children}</code>;

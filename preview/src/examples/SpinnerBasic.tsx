@@ -1,4 +1,4 @@
-import { Spinner } from "@theme";
+import { Spinner } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

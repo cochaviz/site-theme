@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@theme";
+} from "@cochaviz/site-theme";
 import { ChevronDown, KeyRound, LogOut, Trash2 } from "lucide-react";
 
 export default function Example() {

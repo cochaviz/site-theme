@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@theme";
+import { Button, Tooltip } from "@cochaviz/site-theme";
 import { Info } from "lucide-react";
 
 export default function Example() {

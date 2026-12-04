@@ -1,4 +1,4 @@
-import { Button } from "@theme";
+import { Button } from "@cochaviz/site-theme";
 import { RefreshCw } from "lucide-react";
 
 export default function Example() {

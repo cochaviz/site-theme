@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, Select } from "@theme";
+import { Field, Select } from "@cochaviz/site-theme";
 
 type Visibility = "public" | "group" | "private";
 

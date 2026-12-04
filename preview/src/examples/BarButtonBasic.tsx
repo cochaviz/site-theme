@@ -1,4 +1,4 @@
-import { BarButton } from "@theme";
+import { BarButton } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

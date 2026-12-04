@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
   useDialogClose,
-} from "@theme";
+} from "@cochaviz/site-theme";
 
 function Done() {
   const close = useDialogClose();

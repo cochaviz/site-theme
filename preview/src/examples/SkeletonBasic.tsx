@@ -1,4 +1,4 @@
-import { Skeleton } from "@theme";
+import { Skeleton } from "@cochaviz/site-theme";
 
 // The region that is loading says so with aria-busy; the bars are hidden from screen readers
 export default function Example() {

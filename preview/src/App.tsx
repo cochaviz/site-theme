@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { NotFoundPage, ThemeProvider } from "@theme";
+import { NotFoundPage, ThemeProvider } from "@cochaviz/site-theme";
 import { Shell } from "./components/Shell";
 import { pages } from "./docs/registry";
 import { Overview } from "./pages/Overview";

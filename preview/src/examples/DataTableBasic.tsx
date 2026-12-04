@@ -1,4 +1,4 @@
-import { DataTable, EmptyState, RelativeTime, Tag, type DataTableColumn } from "@theme";
+import { DataTable, EmptyState, RelativeTime, Tag, type DataTableColumn } from "@cochaviz/site-theme";
 
 interface Sample {
   sha256: string;

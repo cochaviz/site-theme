@@ -1,9 +1,9 @@
 import { Head } from "vite-react-ssg";
-import { SectionHeading } from "@theme";
+import { SectionHeading } from "@cochaviz/site-theme";
 
 const thClass = "py-2 pr-4 text-left font-semibold";
-import tokensCss from "@theme/styles/tokens.css?raw";
-import componentsCss from "@theme/styles/components.css?raw";
+import tokensCss from "@cochaviz/site-theme/styles/tokens.css?raw";
+import componentsCss from "@cochaviz/site-theme/styles/components.css?raw";
 
 // ── Colours: read from tokens.css, so this table can't drift from it ──────────────────
 function readTokens(block: string) {

@@ -1,4 +1,4 @@
-import { NotFoundPage } from "@theme";
+import { NotFoundPage } from "@cochaviz/site-theme";
 
 // The router's catch-all route: { path: "*", element: <NotFound /> }
 export default function NotFound() {

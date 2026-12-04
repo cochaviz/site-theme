@@ -1,4 +1,4 @@
-import { TableOfContents } from "@theme";
+import { TableOfContents } from "@cochaviz/site-theme";
 
 // Pages of a site, in groups; with `router`, the current route is highlighted
 export default function Example() {

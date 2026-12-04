@@ -1,4 +1,4 @@
-import { SectionHeading } from "@theme";
+import { SectionHeading } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

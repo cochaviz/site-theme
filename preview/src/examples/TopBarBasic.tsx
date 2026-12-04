@@ -1,4 +1,4 @@
-import { BarButton, ThemeToggle, TopBar } from "@theme";
+import { BarButton, ThemeToggle, TopBar } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, DialogsProvider, useDialogs } from "@theme";
+import { Button, DialogsProvider, useDialogs } from "@cochaviz/site-theme";
 
 function Actions() {
   const { confirm, prompt } = useDialogs();

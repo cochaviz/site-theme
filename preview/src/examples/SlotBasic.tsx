@@ -1,5 +1,5 @@
 import { forwardRef, useRef, type HTMLAttributes } from "react";
-import { cn, mergeRefs, Slot } from "@theme";
+import { cn, mergeRefs, Slot } from "@cochaviz/site-theme";
 
 // A component that can render its child instead of its own element: the asChild pattern
 const Chip = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement> & { asChild?: boolean }>(

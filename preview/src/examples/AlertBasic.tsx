@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button } from "@theme";
+import { Alert, AlertDescription, AlertTitle, Button } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
-// The component library: `import { TopBar, ThemeToggle } from "@theme"`.
-// Not exported here: styles/index.css, tailwind.preset.ts and ssg-options.ts (build
+// The component library: `import { TopBar, ThemeToggle } from "@cochaviz/site-theme"`.
+// Not exported here: styles/index.css, tailwind.preset.ts and ssg-options.js (build
 // config), and lib/no-loader-data.ts (a side-effect import for main.tsx).
 
 // Layout

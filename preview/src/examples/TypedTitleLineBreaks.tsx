@@ -1,4 +1,4 @@
-import { TypedTitle } from "@theme";
+import { TypedTitle } from "@cochaviz/site-theme";
 
 // "\n" forces a line break; size="compact" keeps the long words on screen on phones
 export default function Example() {

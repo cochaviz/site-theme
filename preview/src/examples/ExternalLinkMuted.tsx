@@ -1,4 +1,4 @@
-import { ExternalLink } from "@theme";
+import { ExternalLink } from "@cochaviz/site-theme";
 
 // variant="muted" (the default): a row of profile links
 export default function Example() {

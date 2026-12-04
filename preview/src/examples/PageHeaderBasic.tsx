@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Button, PageHeader, RelativeTime, Tag } from "@theme";
+import { Button, PageHeader, RelativeTime, Tag } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

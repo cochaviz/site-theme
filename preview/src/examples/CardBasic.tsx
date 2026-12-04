@@ -1,4 +1,4 @@
-import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Tag } from "@theme";
+import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Tag } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

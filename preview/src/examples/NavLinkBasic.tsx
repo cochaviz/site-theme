@@ -1,4 +1,4 @@
-import { NavLink } from "@theme";
+import { NavLink } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

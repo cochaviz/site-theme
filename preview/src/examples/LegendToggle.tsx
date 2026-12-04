@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Glyph, Legend, LegendItem } from "@theme";
+import { Glyph, Legend, LegendItem } from "@cochaviz/site-theme";
 
 // Entries that hide and show what they stand for
 export default function Example() {

@@ -1,9 +1,24 @@
 {
   "name": "@cochaviz/site-theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared components, design tokens and build config for cochaviz.com, cantpwn.com, security-conferences and malxiv",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cochaviz/site-theme.git"
+  },
   "private": true,
   "type": "module",
+  "files": [
+    "index.ts",
+    "components",
+    "hooks",
+    "lib",
+    "styles",
+    "fonts",
+    "tailwind.preset.ts",
+    "ssg-options.js",
+    "ssg-options.d.ts"
+  ],
   "sideEffects": [
     "./lib/no-loader-data.ts",
     "*.css"
@@ -15,7 +30,10 @@
     "./lib/*": "./lib/*.ts",
     "./styles/*": "./styles/*",
     "./tailwind.preset": "./tailwind.preset.ts",
-    "./ssg-options": "./ssg-options.ts"
+    "./ssg-options": {
+      "types": "./ssg-options.d.ts",
+      "default": "./ssg-options.js"
+    }
   },
   "scripts": {
     "dev": "cd preview && vite",

@@ -1,4 +1,4 @@
-import { AccentBlock } from "@theme";
+import { AccentBlock } from "@cochaviz/site-theme";
 
 const areas = [
   { title: "Threat Intelligence", desc: "C2 infrastructure in large-scale cyber crime" },

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { AppBar, AppBarBrand, AppBarLink, appBarLinkClassName, ThemeToggle } from "@theme";
+import { AppBar, AppBarBrand, AppBarLink, appBarLinkClassName, ThemeToggle } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

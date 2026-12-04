@@ -1,4 +1,4 @@
-import { CHART_COLOR_COUNT, chartColor, themeColor, useThemeChange } from "@theme";
+import { CHART_COLOR_COUNT, chartColor, themeColor, useThemeChange } from "@cochaviz/site-theme";
 
 // Token colours for a canvas chart; re-read when the theme switches
 export default function Example() {

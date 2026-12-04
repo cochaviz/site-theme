@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "@theme";
+import { ToggleGroup, ToggleGroupItem } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [view, setView] = useState("table");

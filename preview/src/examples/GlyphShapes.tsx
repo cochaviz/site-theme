@@ -1,4 +1,4 @@
-import { Glyph, GLYPHS, type GlyphShape } from "@theme";
+import { Glyph, GLYPHS, type GlyphShape } from "@cochaviz/site-theme";
 
 // The four shapes, filled, outlined and dashed
 export default function Example() {

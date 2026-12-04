@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { TopBar, barButtonClassName, cn } from "@theme";
+import { TopBar, barButtonClassName, cn } from "@cochaviz/site-theme";
 
 // A second bar in the other corner, as on a blog post
 export default function Example() {

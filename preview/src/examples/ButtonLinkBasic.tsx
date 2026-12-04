@@ -1,4 +1,4 @@
-import { ButtonLink } from "@theme";
+import { ButtonLink } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

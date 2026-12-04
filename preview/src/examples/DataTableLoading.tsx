@@ -1,4 +1,4 @@
-import { DataTable } from "@theme";
+import { DataTable } from "@cochaviz/site-theme";
 
 // Placeholder rows under the real header while the data loads
 export default function Example() {

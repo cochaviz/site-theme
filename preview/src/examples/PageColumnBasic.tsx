@@ -1,4 +1,4 @@
-import { PageColumn, SectionHeading } from "@theme";
+import { PageColumn, SectionHeading } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

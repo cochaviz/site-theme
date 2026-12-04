@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Field, FormDialog, Input } from "@theme";
+import { Button, Field, FormDialog, Input } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [name, setName] = useState("");

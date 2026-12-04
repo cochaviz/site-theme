@@ -1,4 +1,4 @@
-import { useHideOnScroll } from "@theme";
+import { useHideOnScroll } from "@cochaviz/site-theme";
 
 // What TopBar is built on. Narrow the window and scroll down, then up.
 export default function Example() {

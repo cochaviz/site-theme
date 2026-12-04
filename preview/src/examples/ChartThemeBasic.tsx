@@ -1,4 +1,4 @@
-import { mixColors, themeColor, useChartTheme, withAlpha } from "@theme";
+import { mixColors, themeColor, useChartTheme, withAlpha } from "@cochaviz/site-theme";
 
 // The ECharts theme object, and colours derived from the tokens
 export default function Example() {

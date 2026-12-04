@@ -1,4 +1,4 @@
-import "@theme/lib/no-loader-data";
+import "@cochaviz/site-theme/lib/no-loader-data";
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./App";
 import "./index.css";

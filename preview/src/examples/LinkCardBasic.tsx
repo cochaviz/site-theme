@@ -1,5 +1,5 @@
 import { GitFork, Star } from "lucide-react";
-import { LinkCard } from "@theme";
+import { LinkCard } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

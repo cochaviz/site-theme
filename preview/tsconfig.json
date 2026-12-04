@@ -15,8 +15,8 @@
     "baseUrl": ".",
     "paths": {
       "@preview/*": ["./src/*"],
-      "@theme": ["../index.ts"],
-      "@theme/*": ["../*"]
+      "@cochaviz/site-theme": ["../index.ts"],
+      "@cochaviz/site-theme/*": ["../*"]
     }
   },
   "include": ["src", "vite.config.ts", "tailwind.config.ts"]

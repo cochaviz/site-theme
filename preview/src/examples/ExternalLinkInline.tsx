@@ -1,4 +1,4 @@
-import { ExternalLink } from "@theme";
+import { ExternalLink } from "@cochaviz/site-theme";
 
 // variant="inline": a link inside running text
 export default function Example() {

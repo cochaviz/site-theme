@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@theme";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@cochaviz/site-theme";
 
 const groups = [
   { name: "analysts", members: 12 },

@@ -1,4 +1,4 @@
-import { Badge } from "@theme";
+import { Badge } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

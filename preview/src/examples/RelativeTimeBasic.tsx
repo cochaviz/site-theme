@@ -1,4 +1,4 @@
-import { formatDateTime, formatRelativeTime, RelativeTime } from "@theme";
+import { formatDateTime, formatRelativeTime, RelativeTime } from "@cochaviz/site-theme";
 
 const now = Date.now();
 

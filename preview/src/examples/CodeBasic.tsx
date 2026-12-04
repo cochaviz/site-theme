@@ -1,4 +1,4 @@
-import { Code, CodeBlock, CopyButton } from "@theme";
+import { Code, CodeBlock, CopyButton } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

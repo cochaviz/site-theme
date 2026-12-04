@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarButton, cn } from "@theme";
+import { BarButton, cn } from "@cochaviz/site-theme";
 
 /** Source code, with a copy button. */
 export function CodeBlock({ code, className }: { code: string; className?: string }) {

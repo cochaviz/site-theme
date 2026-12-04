@@ -1,4 +1,4 @@
-import { Tag } from "@theme";
+import { Tag } from "@cochaviz/site-theme";
 import { Lock } from "lucide-react";
 
 export default function Example() {

@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@theme";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { cn } from "@theme";
+import { cn } from "@cochaviz/site-theme";
 
 // Joins classes like clsx, then lets later Tailwind classes win (tailwind-merge)
 export default function Example() {

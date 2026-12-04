@@ -4,14 +4,14 @@ Component library and shared look-and-feel for
 [cochaviz.github.io](https://github.com/cochaviz/cochaviz.github.io),
 [cantpwn](https://github.com/cochaviz/cantpwn) and
 [security-conferences](https://github.com/cochaviz/security-conferences), and the web
-interface of malxiv. Each site mounts this repo as a git submodule at `./theme`.
+interface of malxiv. Sites install it with npm, straight from this repo (see Consuming).
 
 **Preview and docs: <https://cochaviz.com/site-theme/>** (every component, with live
 examples, props and setup), built from `preview/`.
 
 ## Contents
 
-- `index.ts` – the components, hooks and `cn()`: `import { TopBar, ThemeToggle } from "@theme"`
+- `index.ts` – the components, hooks and `cn()`: `import { TopBar, ThemeToggle } from "@cochaviz/site-theme"`
   - Layout: `ThemeProvider`, `PageColumn`, `TopBar`, `ReadingProgress`, `NotFoundPage`
   - Actions and links: `BarButton`, `ThemeToggle`, `ButtonLink`, `ExternalLink`, `NavLink`,
     `TableOfContents`
@@ -35,44 +35,53 @@ examples, props and setup), built from `preview/`.
 - `tailwind.preset.ts` – Tailwind v3 preset (container, fonts, color map, radius, animations)
 - `styles/tailwind4.css` – the same for Tailwind v4: `styles/index.css` plus the colours, fonts
   and radius as v4 theme variables, and the `dark` variant on the `.dark` class
-- `ssg-options.ts` – shared vite-react-ssg options (deferred script, critical CSS, workarounds)
+- `ssg-options.js` – shared vite-react-ssg options (deferred script, critical CSS, workarounds)
 - `lib/no-loader-data.ts` – import first in `main.tsx` (for sites without route loaders): stops
   clicks failing in tabs opened before a deploy
 - `preview/` – the docs site (vite-react-ssg); not part of the library
 
-Source only, no build step: the sites compile it. `package.json` lists what the library needs
-as `peerDependencies`; in a site those imports resolve from the site's own `node_modules`.
+Source only, no build step: the sites compile it (Vite transforms TypeScript in
+`node_modules` too). `package.json` lists what the library needs as `peerDependencies`; npm
+installs them in the site. `ssg-options.js` is plain JavaScript with JSDoc types, because
+Node loads it with the Vite config and won't strip types under `node_modules`.
 
 ## Consuming
 
+```sh
+npm install github:cochaviz/site-theme
+```
+
+The lockfile pins the commit. Import from the package: `import { TopBar } from "@cochaviz/site-theme"`.
+
 ```ts
 // tailwind.config.ts
-import preset from "./theme/tailwind.preset";
+import preset from "@cochaviz/site-theme/tailwind.preset";
 export default {
   presets: [preset],
   darkMode: ["class"],
-  // theme/lib holds class strings the components share
-  content: ["./src/**/*.{ts,tsx}", "./theme/components/**/*.tsx", "./theme/lib/**/*.ts"],
+  // lib/ holds class strings the components share
+  content: ["./src/**/*.{ts,tsx}", "./node_modules/@cochaviz/site-theme/{components,lib}/**/*.{ts,tsx}"],
 };
 ```
 
 ```css
 /* src/index.css – must be the first line */
-@import "../theme/styles/index.css";
+@import "@cochaviz/site-theme/styles/index.css";
 ```
 
 ```ts
 // vite.config.ts
-import { ssgOptions } from "./theme/ssg-options";
-export default defineConfig({ resolve: { alias: { "@theme": path.resolve(__dirname, "./theme") } }, ssgOptions });
+import { ssgOptions } from "@cochaviz/site-theme/ssg-options";
+export default defineConfig({ ssgOptions });
 ```
 
-```jsonc
-// tsconfig.app.json
-"paths": { "@theme": ["./theme/index.ts"], "@theme/*": ["./theme/*"] },
-"include": ["src", "theme"],
-"exclude": ["theme/preview"]
+```ts
+// src/main.tsx – first line, for sites without route loaders
+import "@cochaviz/site-theme/lib/no-loader-data";
 ```
+
+TypeScript needs `"moduleResolution": "bundler"` (for the package's `exports`). Sites may
+compile with `strict` off, so the library mustn't depend on null narrowing.
 
 ### Tailwind v4, React 19, React Router 7+
 
@@ -81,35 +90,24 @@ The library supports both stacks (see `peerDependencies`). A site on the newer o
 ```css
 /* src/index.css */
 @import "tailwindcss";
-@import "../theme/styles/tailwind4.css";
-@source "../theme/components";
-@source "../theme/lib";
+@import "@cochaviz/site-theme/styles/tailwind4.css";
+@source "../node_modules/@cochaviz/site-theme/components";
+@source "../node_modules/@cochaviz/site-theme/lib";
 ```
 
 ```ts
 // vite.config.ts
 resolve: {
   alias: {
-    "@theme": path.resolve(import.meta.dirname, "theme"),
     // NavLink imports react-router-dom, which React Router 7+ folded into react-router
     "react-router-dom": "react-router",
   },
-  // When theme/ has a node_modules of its own (from working on the theme), its imports
-  // must still resolve to the site's copies: one React, one router.
-  dedupe: ["react", "react-dom", "react-router", "lucide-react", "next-themes", "clsx", "tailwind-merge"],
 },
 ```
 
 ```jsonc
 // tsconfig.json: the same for the type checker
-"paths": {
-  "@theme": ["./theme/index.ts"],
-  "@theme/*": ["./theme/*"],
-  "react-router-dom": ["./node_modules/react-router"],
-  "react": ["./node_modules/@types/react"],
-  "react/*": ["./node_modules/@types/react/*"]
-  // …and the other shared packages, as in `dedupe`
-}
+"paths": { "react-router-dom": ["./node_modules/react-router"] }
 ```
 
 Use next-themes 0.4 (0.3 doesn't accept React 19) and tailwind-merge 3 (for v4 class names).
@@ -132,9 +130,17 @@ A new component goes in `components/`, is exported from `index.ts`, and gets a d
 is rendered and its source shown as is). The typecheck fails for an export without a page,
 and the preview build fails for a class in `styles/components.css` without a demo.
 
+To try unpushed changes in a site, install a packed copy there, then put the GitHub
+dependency back before committing the site:
+
+```sh
+npm pack --pack-destination /tmp                    # here
+npm install /tmp/cochaviz-site-theme-<version>.tgz  # in the site
+```
+
+`npm pack --dry-run` lists what a site gets (`files` in `package.json`; not `preview/`).
+
 ## Updating the sites
 
-1. Commit and push here (or from inside `theme/` in a site).
-2. In each site: `git submodule update --remote theme`, then commit the new pointer.
-
-Fresh clones need `git clone --recurse-submodules` (or `git submodule update --init`).
+1. Commit and push here.
+2. In each site: `npm install github:cochaviz/site-theme`, then commit `package-lock.json`.

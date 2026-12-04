@@ -1,4 +1,4 @@
-import { Button, Separator } from "@theme";
+import { Button, Separator } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { TableOfContents, useActiveHeading } from "@theme";
+import { TableOfContents, useActiveHeading } from "@cochaviz/site-theme";
 
 // The sections of this page; the one in view is highlighted as you scroll
 const items = [

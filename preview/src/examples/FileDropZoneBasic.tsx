@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileDropZone } from "@theme";
+import { FileDropZone } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [files, setFiles] = useState<string[]>([]);

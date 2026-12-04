@@ -1,6 +1,6 @@
 import { getExample } from "@preview/docs/examples";
 import type { ExampleDoc } from "@preview/docs/types";
-import { SectionHeading, cn } from "@theme";
+import { SectionHeading, cn } from "@cochaviz/site-theme";
 import { CodeBlock } from "./CodeBlock";
 
 // `transform` makes the box the containing block of `fixed` descendants, so a TopBar or

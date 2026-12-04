@@ -1,14 +1,16 @@
 import { readFileSync } from "node:fs";
-import type { ViteReactSSGOptions } from "vite-react-ssg";
 
 const fallbackFontFaces = readFileSync(new URL("./styles/fallback-fonts.css", import.meta.url), "utf8");
 
-// vite-react-ssg options shared by both sites (`ssgOptions` in vite.config.ts).
-export const ssgOptions: Partial<ViteReactSSGOptions> = {
+// vite-react-ssg options shared by the sites (`ssgOptions` in vite.config.ts). Plain JavaScript,
+// with JSDoc types: Node loads it with the Vite config, and won't strip types under node_modules.
+
+/** @type {Partial<import("vite-react-ssg").ViteReactSSGOptions>} */
+export const ssgOptions = {
   script: "defer",
   // Critical CSS is inlined by beasties. (`allowRules` is a beasties option missing from
   // vite-react-ssg's types.)
-  beastiesOptions: {
+  beastiesOptions: /** @type {import("vite-react-ssg").ViteReactSSGOptions["beastiesOptions"]} */ ({
     // The theme class is only added to <html> at runtime, so beasties can't see that
     // the `.dark` rules are needed.
     allowRules: [/\.dark\b/],
@@ -16,7 +18,7 @@ export const ssgOptions: Partial<ViteReactSSGOptions> = {
     // Leave the fallback @font-face <style> injected below alone (beasties drops
     // @font-face rules that have no url() source).
     reduceInlineStyles: false,
-  } as ViteReactSSGOptions["beastiesOptions"],
+  }),
   // vite-react-ssg inserts the rendered app with `String.replace` when it finds an empty
   // `<div id="root"></div>`, which mangles `$$`, `$&`, ... in the content (and then
   // breaks hydration). With any other root tag it splices the HTML in safely.

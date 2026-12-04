@@ -1,4 +1,4 @@
-import { Input, Textarea } from "@theme";
+import { Input, Textarea } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

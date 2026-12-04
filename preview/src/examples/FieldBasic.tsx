@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, Input } from "@theme";
+import { Field, Input } from "@cochaviz/site-theme";
 
 export default function Example() {
   const [name, setName] = useState("");

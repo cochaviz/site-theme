@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { TableOfContents, ThemeToggle, TopBar } from "@theme";
+import { TableOfContents, ThemeToggle, TopBar } from "@cochaviz/site-theme";
 import { groups, pages } from "@preview/docs/registry";
 
 const items = [

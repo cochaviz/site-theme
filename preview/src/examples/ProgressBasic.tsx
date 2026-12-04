@@ -1,4 +1,4 @@
-import { Progress } from "@theme";
+import { Progress } from "@cochaviz/site-theme";
 
 export default function Example() {
   return (

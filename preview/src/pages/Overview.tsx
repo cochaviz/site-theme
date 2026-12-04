@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Head } from "vite-react-ssg";
-import { AccentBlock, ButtonLink, SectionHeading, TypedTitle } from "@theme";
+import { AccentBlock, ButtonLink, SectionHeading, TypedTitle } from "@cochaviz/site-theme";
 import { groups, pages } from "@preview/docs/registry";
 import { CodeBlock } from "@preview/components/CodeBlock";
 
@@ -8,27 +8,27 @@ const C = ({ children }: { children: string }) => <code className="font-mono tex
 
 const steps: { title: string; text: React.ReactNode; code: string }[] = [
   {
-    title: "Add the submodule",
-    text: "Each site mounts this repo at ./theme.",
-    code: "git submodule add https://github.com/cochaviz/site-theme.git theme",
+    title: "Install",
+    text: <>Straight from GitHub; the lockfile pins the commit. npm installs the peer dependencies.</>,
+    code: "npm install github:cochaviz/site-theme",
   },
   {
     title: "Tailwind",
-    text: <>The preset brings the fonts, colour map, radius and animations. Scan the theme's components too.</>,
+    text: <>The preset brings the fonts, colour map, radius and animations. Scan the theme's components and the class strings in its lib/ too.</>,
     code: `// tailwind.config.ts
-import preset from "./theme/tailwind.preset";
+import preset from "@cochaviz/site-theme/tailwind.preset";
 
 export default {
   presets: [preset],
   darkMode: ["class"],
-  content: ["./src/**/*.{ts,tsx}", "./theme/components/**/*.tsx"],
+  content: ["./src/**/*.{ts,tsx}", "./node_modules/@cochaviz/site-theme/{components,lib}/**/*.{ts,tsx}"],
 };`,
   },
   {
     title: "Styles",
     text: <>Fonts, design tokens, base styles and the shared CSS classes. Must come first.</>,
     code: `/* src/index.css */
-@import "../theme/styles/index.css";
+@import "@cochaviz/site-theme/styles/index.css";
 
 @tailwind base;
 @tailwind components;
@@ -44,22 +44,14 @@ export default {
       </>
     ),
     code: `// vite.config.ts
-import { ssgOptions } from "./theme/ssg-options";
+import { ssgOptions } from "@cochaviz/site-theme/ssg-options";
 
-export default defineConfig({
-  resolve: { alias: { "@theme": path.resolve(__dirname, "./theme") } },
-  ssgOptions,
-});`,
+export default defineConfig({ ssgOptions });`,
   },
   {
     title: "TypeScript",
-    text: <>The same alias, in <C>tsconfig.app.json</C>.</>,
-    code: `"paths": {
-  "@theme": ["./theme/index.ts"],
-  "@theme/*": ["./theme/*"]
-},
-"include": ["src", "theme"],
-"exclude": ["theme/preview"]`,
+    text: <>The package's exports need bundler resolution, in <C>tsconfig.app.json</C>. The library is source, so it's type-checked with the site.</>,
+    code: `"moduleResolution": "bundler"`,
   },
   {
     title: "Entry point",
@@ -71,7 +63,7 @@ export default defineConfig({
       </>
     ),
     code: `// src/main.tsx
-import "@theme/lib/no-loader-data";
+import "@cochaviz/site-theme/lib/no-loader-data";
 import { ViteReactSSG } from "vite-react-ssg";`,
   },
 ];
@@ -108,7 +100,7 @@ export function Overview() {
 
       <section className="py-10">
         <SectionHeading>Components</SectionHeading>
-        <CodeBlock code={'import { TopBar, ThemeToggle } from "@theme";'} className="mb-8" />
+        <CodeBlock code={'import { TopBar, ThemeToggle } from "@cochaviz/site-theme";'} className="mb-8" />
         {groups.map((group) => (
           <div key={group} className="mb-8">
             <SectionHeading as="h3" className="mb-4">{group}</SectionHeading>
@@ -149,11 +141,11 @@ export function Overview() {
         <SectionHeading>Updating</SectionHeading>
         <ol className="list-decimal pl-5 space-y-2 text-muted-foreground leading-relaxed marker:font-mono marker:text-primary">
           <li>
-            Edit the theme (here, or under <C>theme/</C> in a site), check it with{" "}
+            Edit the theme here, check it with{" "}
             <C>npm run dev</C> / <C>npm run build</C> in this repo, then commit and push.
           </li>
           <li>
-            In each site: <C>git submodule update --remote theme</C> and commit the new pointer.
+            In each site: <C>npm install github:cochaviz/site-theme</C> and commit the lockfile.
           </li>
         </ol>
       </section>
