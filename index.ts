@@ -24,6 +24,7 @@ export {
 
 // Content
 export { TypedTitle, type TypedTitleProps } from "./components/TypedTitle";
+export { TypedWordmark, type TypedWordmarkProps } from "./components/TypedWordmark";
 export { SectionHeading, type SectionHeadingProps } from "./components/SectionHeading";
 export { AccentBlock, type AccentBlockProps } from "./components/AccentBlock";
 export { LinkCard, type LinkCardProps } from "./components/LinkCard";
@@ -35,6 +36,7 @@ export { PageHeader, type PageHeaderProps } from "./components/PageHeader";
 export { Button, buttonClassName, type ButtonProps, type ButtonVariant, type ButtonSize } from "./components/Button";
 export { Slot, mergeRefs } from "./components/Slot";
 export { Input, Textarea } from "./components/Input";
+export { SearchInput, type SearchInputProps } from "./components/SearchInput";
 export {
   Field,
   Label,
@@ -85,6 +87,7 @@ export { Skeleton } from "./components/Skeleton";
 export { Progress, type ProgressProps } from "./components/Progress";
 export { Separator, type SeparatorProps } from "./components/Separator";
 export { Code, CodeBlock, CopyButton, copyText, type CodeBlockProps, type CopyButtonProps } from "./components/Code";
+export { Stat, StatGroup, type StatProps, type StatTone } from "./components/Stat";
 export { DescriptionList, type DescriptionListProps, type DescriptionListItem } from "./components/DescriptionList";
 export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from "./components/Table";
 export {
@@ -95,6 +98,7 @@ export {
   type DataTableSort,
   type DataTableValue,
 } from "./components/DataTable";
+export { Pagination, type PaginationProps } from "./components/Pagination";
 export { RelativeTime, type RelativeTimeProps } from "./components/RelativeTime";
 export { Glyph, GLYPHS, type GlyphProps, type GlyphShape } from "./components/Glyph";
 export { Legend, LegendItem, type LegendItemProps } from "./components/Legend";

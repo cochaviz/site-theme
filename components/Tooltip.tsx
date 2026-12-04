@@ -106,7 +106,8 @@ export function Tooltip({ content, children, side = "top", align = "center", del
         // Reset what it inherits from where it sits in the DOM (e.g. a table header's caps and mono).
         className={cn(panel, "pointer-events-none max-w-xs whitespace-normal px-2.5 py-1.5 text-left font-sans text-xs font-normal normal-case leading-snug tracking-normal", !open && "hidden", className)}
       >
-        {content}
+        {/* Only while open: a page can have hundreds of tooltips (a grid's cells) */}
+        {open && content}
       </div>
     </>
   );

@@ -15,13 +15,13 @@ built from `preview/`. Not published; it's for working on the theme.
   - Layout: `ThemeProvider`, `PageColumn`, `TopBar`, `ReadingProgress`, `NotFoundPage`
   - Actions and links: `BarButton`, `ThemeToggle`, `ButtonLink`, `ExternalLink`, `NavLink`,
     `TableOfContents`
-  - Content: `TypedTitle`, `SectionHeading`, `AccentBlock`, `LinkCard`, `Badge`
+  - Content: `TypedTitle`, `TypedWordmark`, `SectionHeading`, `AccentBlock`, `LinkCard`, `Badge`
   - App, for interfaces that do more than show content: `AppBar`, `PageHeader`, `Button`,
-    `Input`/`Textarea`, `Field`/`Label`/`Checkbox`/`CheckboxField`, `Select`, `Switch`,
+    `Input`/`Textarea`, `SearchInput`, `Field`/`Label`/`Checkbox`/`CheckboxField`, `Select`, `Switch`,
     `ToggleGroup`, `FileDropZone`, `Tabs`, `DropdownMenu`, `Tooltip`, `Dialog`/`FormDialog`,
     `DialogsProvider`/`useDialogs` (awaitable confirm and prompt), `Toaster`/`toast`, `Card`,
     `Tag`, `Alert`, `EmptyState`, `Spinner`, `Skeleton`, `Progress`, `Separator`,
-    `Code`/`CodeBlock`/`CopyButton`, `DescriptionList`, `Table`, `DataTable`, `RelativeTime`,
+    `Code`/`CodeBlock`/`CopyButton`, `DescriptionList`, `Stat`/`StatGroup`, `Table`, `DataTable`, `Pagination`, `RelativeTime`,
     `Glyph`/`GLYPHS` (angular marker shapes, also as ECharts symbols), `Legend`/`LegendItem`,
     `Slot` (for `asChild`). No dependencies beyond the peers: menus and tooltips use the
     browser's Popover API, dialogs the native `<dialog>`, and positions are set through

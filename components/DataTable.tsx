@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import { cn } from "../lib/utils";
 import { focusRing } from "../lib/styles";
 import { Button } from "./Button";
+import { Pagination } from "./Pagination";
 import { Skeleton } from "./Skeleton";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "./Table";
 import { Tooltip } from "./Tooltip";
@@ -145,7 +146,6 @@ export function DataTable<T>({
 
   const server = onLoadMore !== undefined;
   const mode = server ? false : paging;
-  const pages = Math.max(1, Math.ceil(sorted.length / pageSize));
   const visible =
     mode === "pages" ? sorted.slice(page * pageSize, (page + 1) * pageSize) : mode === "more" ? sorted.slice(0, shown) : sorted;
 
@@ -280,20 +280,7 @@ export function DataTable<T>({
         </div>
       )}
       {!loading && mode === "pages" && sorted.length > pageSize && (
-        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground">
-          <span>
-            {fmt.format(page * pageSize + 1)}–{fmt.format(Math.min(sorted.length, (page + 1) * pageSize))} of {fmt.format(sorted.length)}{" "}
-            {word(sorted.length)}
-          </span>
-          <div className="flex gap-2">
-            <Button size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>
-              Previous
-            </Button>
-            <Button size="sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>
-              Next
-            </Button>
-          </div>
-        </div>
+        <Pagination page={page} onPageChange={setPage} total={sorted.length} pageSize={pageSize} noun={noun} />
       )}
       {!loading && mode === "more" && sorted.length > shown && (
         <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-muted-foreground">

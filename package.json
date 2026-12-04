@@ -1,6 +1,6 @@
 {
   "name": "@cochaviz/site-theme",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shared components, design tokens and build config for cochaviz.com, cantpwn.com, security-conferences and malxiv",
   "repository": {
     "type": "git",
@@ -51,7 +51,7 @@
     "tailwind-merge": "^2.6.0 || ^3.0.0",
     "tailwindcss": "^3.4.17 || ^4.0.0",
     "tailwindcss-animate": "^1.0.7",
-    "vite-react-ssg": "^0.8.9"
+    "vite-react-ssg": "^0.8.9 || ^0.9.0"
   },
   "devDependencies": {
     "@types/node": "^22.16.5",
