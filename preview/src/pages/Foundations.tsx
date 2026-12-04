@@ -29,7 +29,7 @@ const classDemos: Record<string, { note: string; demo: React.ReactNode }> = {
   "section-heading": { note: "Opens a section (SectionHeading).", demo: <h2 className="section-heading !mb-0">Research</h2> },
   "btn-outline-primary": { note: "Call to action (ButtonLink).", demo: <a href="#" className="btn-outline-primary">cantpwn.com</a> },
   "link-accent": { note: "Primary link with a darker hover.", demo: <a href="#" className="link-accent underline underline-offset-2">a link</a> },
-  "nav-link": { note: "Mono navigation item, in sentence case.", demo: <a href="#" className="nav-link">calendar</a> },
+  "nav-link": { note: "Mono navigation item, in sentence case.", demo: <a href="#" className="nav-link">Calendar</a> },
   "section-divider": { note: "Label followed by a dashed rule.", demo: <div className="section-divider">2026</div> },
   "blog-title": { note: "Post title in a list.", demo: <a href="#" className="blog-title">Reflections of a Tired Researcher</a> },
   "blog-meta": { note: "Line of post metadata…", demo: <p className="blog-meta"><span className="blog-meta-date">2026-11-30</span> - 2 min read</p> },
